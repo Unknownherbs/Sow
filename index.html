@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ironwill">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="ironwill-icon-192.png">
+<link rel="apple-touch-icon" href="ironwill-icon-180.png">
 <title>Ironwill</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Figtree:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -98,8 +98,10 @@ b{font-weight:800}
 .top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin:2px 0 22px}
 .top .tt{min-width:0}
 .date{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);background:var(--sf2);padding:5px 12px;border-radius:99px;margin-bottom:12px}
-h1{font:800 clamp(2.1rem,9.6vw,2.8rem)/1.02 var(--fd);letter-spacing:-.025em}
+h1{font:800 clamp(1.8rem,8vw,2.8rem)/1.02 var(--fd);letter-spacing:-.025em}
 .av{width:54px;height:54px;border-radius:50%;border:2px solid var(--line);background:var(--acs);box-shadow:0 3px 0 var(--line);font-size:1.6rem;line-height:1;display:grid;place-items:center;flex:none;transition:transform .12s,box-shadow .12s}
+.av{overflow:hidden;padding:0}.av img,.pfpv img{width:100%;height:100%;object-fit:cover;display:block}
+.pfprow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.pfpv{width:64px;height:64px;border-radius:50%;border:2px solid var(--line);background:var(--acs);display:grid;place-items:center;font-size:2rem;overflow:hidden;flex:none}
 .av:active{transform:translateY(3px);box-shadow:0 0 0 var(--line)}
 
 /* surfaces */
@@ -358,6 +360,120 @@ nav button.on span{display:inline}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
 @media(max-width:380px){.fm{grid-template-columns:1fr}.stats{gap:8px}.themes{grid-template-columns:repeat(2,1fr)}.duo{grid-template-columns:1fr}}
 @media(min-width:900px){main{max-width:620px}.stats{grid-template-columns:repeat(3,1fr)}}
+
+.glv{padding:14px 18px}.glt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.gbar{height:10px;border-radius:99px;background:var(--sf2);border:1.5px solid var(--line);overflow:hidden}.gbar i{display:block;height:100%;background:var(--ac);border-radius:99px;transition:width .6s}
+.grn{position:absolute;left:0;right:0;top:-70%;height:160%;pointer-events:none}
+.grn i{position:absolute;top:0;font-style:normal;font-size:.4em;opacity:0;animation:rain .9s ease-in 3}
+.grn i:nth-child(1){left:12%}.grn i:nth-child(2){left:42%;animation-delay:.2s}.grn i:nth-child(3){left:72%;animation-delay:.4s}
+@keyframes rain{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(120%)}}
+
+/* motion */
+.enter>*{animation:rise .42s cubic-bezier(.2,.8,.3,1) both}
+.enter>*:nth-child(2){animation-delay:.04s}.enter>*:nth-child(3){animation-delay:.08s}.enter>*:nth-child(4){animation-delay:.12s}.enter>*:nth-child(n+5){animation-delay:.16s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.h.pop .chk{animation:cpop .5s cubic-bezier(.3,1.6,.5,1)}
+.h.pop{animation:hglow .7s ease-out}
+@keyframes cpop{0%{transform:scale(.4)}60%{transform:scale(1.3)}100%{transform:scale(1)}}
+@keyframes hglow{from{box-shadow:0 0 0 0 var(--ac)}to{box-shadow:0 0 0 14px transparent}}
+.gbird{position:absolute;left:0;width:3.4cqw;height:1.8cqw;color:#2b3a4a;z-index:150;pointer-events:none;animation:bfly var(--t,26s) linear infinite;transform:scale(var(--k,1))}
+.gbird svg{width:100%;height:100%;fill:currentColor;animation:flap .42s ease-in-out infinite alternate;transform-origin:50% 70%}
+@keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(.3)}}
+@keyframes bfly{0%{transform:translate(-8cqw,0) scale(var(--k,1))}25%{transform:translate(24cqw,-3cqw) scale(var(--k,1))}50%{transform:translate(55cqw,2cqw) scale(var(--k,1))}75%{transform:translate(84cqw,-2cqw) scale(var(--k,1))}100%{transform:translate(112cqw,1cqw) scale(var(--k,1))}}
+.gbf{position:absolute;width:2.6cqw;height:2.1cqw;z-index:150;pointer-events:none;animation:wander var(--t,24s) ease-in-out infinite alternate}
+.gbf svg{width:100%;height:100%}.gbf .bw{transform-box:fill-box;transform-origin:50% 50%;animation:bw .22s ease-in-out infinite alternate}
+@keyframes bw{from{transform:scaleX(1)}to{transform:scaleX(.25)}}
+@keyframes wander{0%{transform:translate(0,0)}20%{transform:translate(9cqw,-4cqw)}40%{transform:translate(16cqw,2cqw)}60%{transform:translate(28cqw,-3cqw)}80%{transform:translate(34cqw,3cqw)}100%{transform:translate(46cqw,-2cqw)}}
+.glf{position:absolute;top:-6%;font-size:2.2cqw;opacity:0;z-index:140;pointer-events:none;animation:leaf 14s linear infinite}
+@keyframes leaf{0%{opacity:0;transform:translate(0,0) rotate(0)}10%{opacity:.9}50%{transform:translate(6cqw,30cqw) rotate(180deg)}90%{opacity:.9}100%{opacity:0;transform:translate(-2cqw,62cqw) rotate(380deg)}}
+.gfish{position:absolute;left:79%;top:71%;width:2cqw;z-index:60;pointer-events:none;opacity:0;animation:fish 9s ease-in-out infinite}
+.gfish svg{width:100%;display:block}
+@keyframes fish{0%,86%{opacity:0;transform:translate(0,0) rotate(-50deg)}88%{opacity:1;transform:translate(1cqw,-4cqw) rotate(-10deg)}92%{opacity:1;transform:translate(2.4cqw,-1cqw) rotate(55deg)}95%,100%{opacity:0;transform:translate(3cqw,1cqw) rotate(70deg)}}
+.gripl{transform-box:fill-box;transform-origin:center;animation:rip 3.2s ease-out infinite;opacity:0}
+@keyframes rip{0%{opacity:.7;transform:scale(.2)}100%{opacity:0;transform:scale(1.25)}}
+.ggr{transform-box:fill-box;transform-origin:50% 100%;animation:gsw 3.4s ease-in-out infinite alternate}
+@keyframes gsw{from{transform:translate(var(--x,0),0) rotate(-5deg)}to{transform:rotate(5deg)}}
+.grays{transform-box:view-box;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.gtw{animation:twk 3s ease-in-out infinite}
+@keyframes twk{50%{opacity:.15}}
+.gem{animation-duration:var(--du,4.5s)!important;animation-delay:var(--dl,0s)}
+.gi.wet .gem{animation:pop .8s cubic-bezier(.3,1.4,.5,1)!important}
+@keyframes pop{30%{transform:scale(1.28,.8)}60%{transform:scale(.9,1.18)}100%{transform:scale(1)}}
+.gfs{position:absolute;left:50%;top:6%;width:0;height:0;pointer-events:none}
+.gfs i{position:absolute;left:-1px;top:0;width:.12em;height:.12em;border-radius:50%;background:#bfeaff;animation:spray 1.5s ease-out infinite}
+.gfs i:nth-child(2){animation-delay:.35s;--dx:-.25em}.gfs i:nth-child(3){animation-delay:.7s;--dx:.3em}.gfs i:nth-child(4){animation-delay:1.05s;--dx:.1em}.gfs i:nth-child(1){--dx:-.1em}
+@keyframes spray{0%{opacity:0;transform:translate(0,.1em)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx,0),-.55em)}}
+.gi.d .gem{animation:none!important}
+/* goals */
+.gact{display:flex;align-items:center;gap:8px;flex:none;flex-wrap:wrap;justify-content:flex-end}
+.goal small{white-space:nowrap}.gdone{opacity:.8}.gdone b{color:var(--mu)}
+/* today columns */
+.tcols>div{min-width:0}
+/* garden */
+.gwrap{display:block}
+.gscene{position:relative;aspect-ratio:8/5;container-type:inline-size;border-radius:calc(var(--r)*1.5);overflow:hidden;border:2px solid var(--line);box-shadow:0 5px 0 var(--line);margin-bottom:14px;background:#9ad}
+.gscene svg{position:absolute;inset:0;width:100%;height:100%}
+.gcl{animation:gcl var(--d,60s) linear infinite alternate}
+@keyframes gcl{from{transform:translateX(-30px)}to{transform:translateX(60px)}}
+.gsh{animation:gsh 4s ease-in-out infinite alternate}
+@keyframes gsh{to{transform:translateX(26px)}}
+.gi{position:absolute;transform:translate(-50%,-92%);border:0;background:none;padding:0;margin:0;font-size:calc(var(--s)*1cqw);line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:50%}
+.gi::before{content:'';position:absolute;left:50%;bottom:-6%;width:90%;height:16%;transform:translateX(-50%);background:rgba(0,0,0,.22);border-radius:50%;filter:blur(2px)}
+.gem{display:block;position:relative;transform-origin:50% 100%;animation:sway 4.5s ease-in-out infinite;transition:transform .3s}
+.gi.a .gem{animation:hop 3.2s ease-in-out infinite}
+.gi.d .gem{animation:none}
+.gi:hover .gem,.gi.sel .gem{transform:scale(1.14)}
+.gi.sel{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px rgba(255,255,255,.3)}
+.gi:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.gi.full::after{content:'✨';position:absolute;top:-18%;right:-14%;font-size:.45em;animation:tw 2s ease-in-out infinite}
+.gdr{position:absolute;top:-34%;left:50%;font-size:.42em;transform:translateX(-50%);animation:drip 1.6s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(3deg)}}
+@keyframes hop{0%,100%{transform:translateY(0)}45%{transform:translateY(-6%)}}
+@keyframes tw{50%{opacity:.3;transform:scale(.7)}}
+@keyframes drip{50%{transform:translate(-50%,-26%)}}
+.gempty{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);text-align:center;background:rgba(255,255,255,.85);color:#1c2b22;padding:12px 18px;border-radius:16px;font-weight:800;z-index:200}
+.gff{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff6a8;box-shadow:0 0 8px 3px rgba(255,246,168,.7);animation:ff 5s ease-in-out infinite;z-index:150}
+@keyframes ff{0%,100%{opacity:0;transform:translate(0,0)}50%{opacity:1;transform:translate(14px,-18px)}}
+.gpanel{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.gpanel>div:first-child:not(.gpi){flex:1;min-width:180px}
+.gpe{font-size:2.4rem;line-height:1}
+.gpi{flex:1;min-width:140px}.gpi b{display:block}
+.gpips{display:flex;gap:5px;margin:6px 0}
+.gpips i{width:26px;height:8px;border-radius:99px;background:var(--sf2);border:1.5px solid var(--line)}
+.gpips i.on{background:var(--ac);border-color:var(--ac)}
+.gst{grid-template-columns:repeat(4,1fr);gap:8px}.gst .card{padding:10px 12px}.gst .card b{font-size:1.45rem}
+@media(max-width:600px){.gscene{aspect-ratio:4/3}}
+@media(prefers-reduced-motion:reduce){.gcl,.gsh,.gem,.gbf,.gbird,.gbird svg,.glf,.gfish,.gripl,.ggr,.grays,.gtw,.gff,.gdr,.gfs i,.enter>*{animation:none!important}}
+
+/* wide screens, tablets, and phones turned sideways */
+@media(min-width:760px){main{max-width:720px}}
+@media(min-width:900px),(orientation:landscape) and (max-height:560px){
+ body{padding-bottom:28px;padding-left:calc(100px + env(safe-area-inset-left,0px))}
+ main{padding-left:28px;padding-right:28px}
+ nav{left:0!important;right:auto!important;top:0!important;bottom:0!important;transform:none!important;width:calc(100px + env(safe-area-inset-left,0px))!important;height:100%;flex-direction:column!important;justify-content:center!important;gap:6px!important;padding:12px 8px 12px calc(8px + env(safe-area-inset-left,0px))!important;border-radius:0 26px 26px 0!important;border-width:0 2px 0 0!important;overflow-y:auto}
+ nav button{flex:0 0 auto!important;width:100%;height:auto!important;flex-direction:column!important;gap:3px!important;padding:10px 0 8px!important;font-size:.68rem!important;border-radius:18px!important}
+ nav button span{display:inline!important}
+ nav button.on{background:var(--acs)!important;color:var(--act)!important;box-shadow:none!important}
+ .toast{left:calc(50% + 50px)}
+}
+@media(min-width:900px){
+ main.v-today,main.v-garden{max-width:1180px}
+ main.v-progress,main.v-habits,main.v-settings,main.v-focus{max-width:760px}
+ .tcols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+ .gwrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:22px;align-items:start}
+ .gmain{position:sticky;top:18px}
+}
+@media(orientation:landscape) and (max-height:560px) and (min-width:700px){
+ main.v-today,main.v-garden{max-width:none}
+ .tcols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+ .gwrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,1fr);gap:18px;align-items:start}
+ .gscene{aspect-ratio:2/1}
+ .dial{width:min(280px,56vh)}
+ .hero{padding:16px 18px}
+ .top{margin-bottom:12px}
+}
+@media(orientation:landscape) and (max-height:560px){.dial{width:min(280px,56vh)}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -403,7 +519,7 @@ const TABS=[['today','Today'],['focus','Focus'],['garden','Garden'],['progress',
 const CHECK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const K='ironwill.v2';
 
-const DEF=()=>({habits:[],fr:[],xd:{},pend:{},sh:0,shd:[],vc:0,vd:0,vs:[],tm:'light',hp:true,vn:1,nd:true,sm:100,rad:20,fs:100,bgs:'aurora',cs:'glass',bl:18,op:100,bdw:1,sd:100,sp:100,dim:35,nv:'float',ck:'circle',lay:'grid',ics:'tile',am:'full',mw:'normal',amb:'off',bgi:'',mood:{},jr:{},qd:{},rw:[],rwn:0,goals:[],av:'🙂',ti:'',sn:false,chest:'',chests:0,bw:'',bosses:0,lbk:'',rm:{m:'07:30',e:'20:30',s:'20:00',tm:1,te:1,ts:1},log:{},focus:{},wlog:{},pd:{},uday:{},urges:0,xp:0,coins:0,water:0,name:'',lb:false,t:0,hue:14,nl:1,font:'classic',dense:false,fx:true,hs:true,qt:true,ws:1,ud:5,thr:.6,garden:[],best:0,perfect:0,ob:false,mantra:'I keep the promises I make to myself.',swaps:['20 pushups','Drink water','Walk outside','Read 2 pages','Text a friend','Stretch 3 min','Study 10 min']});
+const DEF=()=>({habits:[],fr:[],xd:{},pend:{},sh:0,shd:[],vc:0,vd:0,vs:[],tm:'light',hp:true,vn:1,nd:true,sm:100,rad:20,fs:100,bgs:'aurora',cs:'glass',bl:18,op:100,bdw:1,sd:100,sp:100,dim:35,nv:'float',ck:'circle',lay:'grid',ics:'tile',am:'full',mw:'normal',amb:'off',bgi:'',mood:{},jr:{},qd:{},rw:[],rwn:0,goals:[],av:'🙂',pfp:'',ti:'',sn:false,chest:'',chests:0,bw:'',bosses:0,lbk:'',rm:{m:'07:30',e:'20:30',s:'20:00',tm:1,te:1,ts:1},log:{},focus:{},wlog:{},pd:{},uday:{},urges:0,xp:0,coins:0,water:0,name:'',lb:false,t:0,hue:14,nl:1,font:'classic',dense:false,fx:true,hs:true,qt:true,ws:1,ud:5,thr:.6,garden:[],best:0,perfect:0,ob:false,mantra:'I keep the promises I make to myself.',swaps:['20 pushups','Drink water','Walk outside','Read 2 pages','Text a friend','Stretch 3 min','Study 10 min']});
 function norm(o){
  const old=o&&typeof o==='object'&&!Array.isArray(o)&&!o.nl;
  const s=Object.assign(DEF(),o&&typeof o==='object'&&!Array.isArray(o)?o:{});
@@ -440,11 +556,11 @@ function norm(o){
   Object.keys(s.jr).forEach(k=>{if(typeof s.jr[k]!=='string'||!s.jr[k].trim())delete s.jr[k];else s.jr[k]=s.jr[k].slice(0,300)});
   Object.keys(s.qd).forEach(k=>{s.qd[k]=Array.isArray(s.qd[k])?s.qd[k].filter(Number.isInteger).slice(0,6):[]});
   s.rw=(Array.isArray(s.rw)?s.rw:[]).filter(r=>r&&typeof r.n==='string'&&r.n.trim()&&+r.c>0).slice(0,30).map(r=>({n:r.n.slice(0,40),c:Math.min(99999,Math.round(+r.c))}));
-  s.goals=(Array.isArray(s.goals)?s.goals:[]).filter(g=>g&&typeof g.n==='string'&&g.n.trim()&&/^\d{4}-\d\d-\d\d$/.test(g.d||'')).slice(0,10).map(g=>({n:g.n.slice(0,40),d:g.d}));
+  s.goals=(Array.isArray(s.goals)?s.goals:[]).filter(g=>g&&typeof g.n==='string'&&g.n.trim()&&/^\d{4}-\d\d-\d\d$/.test(g.d||'')).slice(0,10).map(g=>{const o={n:g.n.slice(0,40),d:g.d};if(/^\d{4}-\d\d-\d\d$/.test(g.x||''))o.x=g.x;return o});
   s.rwn=Math.max(0,Math.floor(+s.rwn||0));s.av=typeof s.av==='string'&&s.av.trim()?[...s.av].slice(0,2).join(''):'🙂';s.ti=typeof s.ti==='string'?s.ti.slice(0,30):'';
   s.chest=typeof s.chest==='string'?s.chest:'';s.bw=typeof s.bw==='string'?s.bw:'';s.lbk=typeof s.lbk==='string'?s.lbk:'';
   s.chests=Math.max(0,Math.floor(+s.chests||0));s.bosses=Math.max(0,Math.floor(+s.bosses||0))}
- s.dense=!!s.dense;s.fx=s.fx!==false;s.hs=s.hs!==false;s.qt=s.qt!==false;s.lb=!!s.lb;s.ob=!!s.ob||s.habits.length>0;
+ s.pfp=typeof s.pfp==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(s.pfp)&&s.pfp.length<300000?s.pfp:'';s.dense=!!s.dense;s.fx=s.fx!==false;s.hs=s.hs!==false;s.qt=s.qt!==false;s.lb=!!s.lb;s.ob=!!s.ob||s.habits.length>0;
  return s}
 var storeOK=true;try{localStorage.setItem('iw.t','1');localStorage.removeItem('iw.t')}catch(e){storeOK=false}
 let S=DEF();
@@ -490,7 +606,7 @@ const nonce=()=>Math.random().toString(36).slice(2,10);
 async function notify(t,b){try{
  if(!S.ns||!('Notification' in window)||Notification.permission!=='granted')return;
  const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();
- if(reg&&reg.showNotification)reg.showNotification(t,{body:b,icon:'icon-192.png',badge:'icon-192.png',tag:'ironwill'});else new Notification(t,{body:b,icon:'icon-192.png'})}catch(e){}}
+ if(reg&&reg.showNotification)reg.showNotification(t,{body:b,icon:'ironwill-icon-192.png',badge:'ironwill-icon-192.png',tag:'ironwill'});else new Notification(t,{body:b,icon:'ironwill-icon-192.png'})}catch(e){}}
 function copyText(t,ok,ta){const fail=()=>{const e=ta&&$(ta);if(e){e.focus();e.select()}toast('Select and copy the text')};try{navigator.clipboard.writeText(t).then(()=>toast(ok),fail)}catch(e){fail()}}
 function gain(x,msg){const before=lvl();S.xp+=x;S.coins+=x;{const dd=dk();S.xd[dd]=(S.xd[dd]||0)+x}if(lvl()>before){fx();toast('Level '+lvl()+' reached: '+rank(lvl()))}else if(msg)toast(msg+(x?' +'+x+' XP':''));const s=streak();if(s>S.best)S.best=s;save()}
 
@@ -544,6 +660,7 @@ function proofPanel(x,pe){const i=info(x),ev=PROOF[x.id]||{note:'',url:''},ok=pr
  const step1=`<b>Step 1: show your proof</b><p class="mu">This habit does not count until you show proof. Add a photo or write what you did (at least 8 characters).</p><label for="pimg">Photo</label><input type="file" id="pimg" accept="image/*" capture="environment">${ev.url?`<img class="thumb" src="${esc(ev.url)}" alt="Your proof photo">`:''}<label for="pnote">Note</label><textarea id="pnote" rows="2" maxlength="140" placeholder="What did you do? Be specific.">${esc(ev.note)}</textarea>`;
  if(!ok)return `<div class="card">${step1}<p class="hint">Sending unlocks once your proof is added.</p><div class="row"><button class="btn g" data-a="pcancel" data-id="${esc(x.id)}">Cancel</button></div></div>`;
  return `<div class="card">${step1}<hr style="border:0;border-top:1px solid var(--bd);margin:14px 0"><b>Step 2: ask ${S.vn} friend${S.vn>1?'s':''} to confirm</b><p class="mu">Send the request${ev.file?' with your photo':''}. When they confirm, they send back a confirmation code.</p><label for="preq">Your proof request</label><textarea id="preq" rows="2" readonly>${esc(reqCode(x,pe))}</textarea><div class="row">${sendRow(reqMsg(x,pe),'rq'+x.id)}<button class="btn g" data-a="copyreq" data-id="${esc(x.id)}">Copy request</button><button class="btn g" data-a="pcancel" data-id="${esc(x.id)}">Cancel</button></div>${ev.file?'<p class="hint">On WhatsApp, attach your photo to the message too. The Share button sends it together when your phone allows.</p>':''}<label for="pconf">Paste the confirmation code</label><textarea id="pconf" rows="2" placeholder="Paste a code that starts with IWC."></textarea><div class="row"><button class="btn g" data-a="paste" data-t="#pconf">Paste from clipboard</button></div><button class="btn big" data-a="pcheck" data-id="${esc(x.id)}">Check confirmation</button></div>`}
+let popId=null,lastTab='';
 function today(){
  if(!S.ob)return welcome();
  const d=dk(),list=hsOn(d),done=S.log[d]||[],p=pct(d),s=streak(),nd=list.filter(h=>done.includes(h.id)).length;
@@ -561,13 +678,12 @@ function today(){
  for(const c in CATS){const g=list.filter(x=>info(x).cat===c);if(!g.length)continue;
   h+=`<div class="cat" style="--c:${CH[c]}"><span>${CATS[c]}</span><em>${g.filter(x=>done.includes(x.id)).length}/${g.length}</em></div><div class="grp ${S.lay==='grid'?'tiles':''}" style="--c:${CH[c]}">`;
   g.forEach(x=>{const i=info(x),dn=done.includes(x.id),st=S.hs?hstreak(x):0,pe=!dn&&S.pend[d]&&S.pend[d][x.id];
-   h+=`<button class="h ${dn?'done':''} ${pe?'pend':''}" data-a="tog" data-id="${esc(x.id)}" aria-pressed="${dn}"><span class="ic">${i.ic}</span><span class="nm"><span>${esc(i.nm)}</span><small>${pe?(proofReady(x.id)?'Waiting for a friend to confirm ('+pe.c.length+'/'+S.vn+')':'Proof needed: tap to add it'):(x.v?'<span class="tag">Friend confirms</span> ':'')+'+'+i.xp+' XP'+(st>1?' · '+st+' days in a row':'')}</small></span><span class="chk">${pe?'…':CHECK}</span></button>`;
+   h+=`<button class="h ${dn?'done':''} ${pe?'pend':''} ${popId===x.id?'pop':''}" data-a="tog" data-id="${esc(x.id)}" aria-pressed="${dn}"><span class="ic">${i.ic}</span><span class="nm"><span>${esc(i.nm)}</span><small>${pe?(proofReady(x.id)?'Waiting for a friend to confirm ('+pe.c.length+'/'+S.vn+')':'Proof needed: tap to add it'):(x.v?'<span class="tag">Friend confirms</span> ':'')+'+'+i.xp+' XP'+(st>1?' · '+st+' days in a row':'')}</small></span><span class="chk">${pe?'…':CHECK}</span></button>`;
    if(pe&&proofOpen===x.id)h+=proofPanel(x,pe)});h+='</div>'}
  if(!S.habits.length)h+='<div class="card">No habits yet. <button class="pill" data-a="go" data-v="habits">Open the library</button></div>';
  else if(!list.length)h+='<div class="card mu">None of your habits are scheduled for today. Rest well.</div>';
- if(S.habits.length)h+=bossCard()+questCard();
- h+=reflectCard();
- return h}
+ popId=null;let R='';if(S.habits.length)R+=bossCard()+questCard();R+=reflectCard();
+ return '<div class="tcols"><div>'+h+'</div><div>'+R+'</div></div>'}
 
 const pills=(g,arr)=>`<div class="seg">${arr.map(a=>`<button class="${sub[g]===a[0]?'on':''}" data-a="sub" data-g="${g}" data-v="${a[0]}" aria-pressed="${sub[g]===a[0]}">${a[1]}</button>`).join('')}</div>`;
 
@@ -586,13 +702,57 @@ function urge(){
  <div class="card"><b>Swap it for one of these</b><div class="row">${S.swaps.map(x=>`<span class="pill">${esc(x)}</span>`).join('')||'<span class="mu">Add swaps in Settings.</span>'}</div></div>
  <div class="card two"><div><b>${S.urges}</b><small>urges beaten</small></div><div><b>${S.uday[dk()]||0}</b><small>today</small></div></div>`}
 
-function garden(){const own=S.garden;
- let h=`<div class="stats"><div class="card stat"><b>${S.coins}</b><small>Coins</small></div><div class="card stat"><b>${S.water}</b><small>Water</small></div></div><div class="quote"><small>Coins and water only come from habits you complete. Grow the garden, then build the zoo.</small></div>`;
- h+=`<div class="cat"><span>Discipline</span></div><div class="grp"><button class="h" data-a="buyshield"><span class="ic">🛡️</span><span class="nm"><span>Streak shield</span><small>Protects your streak after one missed day. Owned: ${S.sh}</small></span><b>120 coins</b></button></div>`;
- h+=own.length?`<div class="plot scene">${own.map((o,i)=>{const s=SHOP[o.k],pl=s[3]==='p';return `<div class="card tile"><div class="em" style="font-size:${pl?1.5+o.g*.5:2.8}rem">${s[0]}</div><small>${s[1]}${pl&&o.g>=5?' · grown':''}</small>${pl&&o.g<5?`<button class="pill" data-a="water" data-i="${i}">Water</button>`:''}</div>`}).join('')}</div>`:'<div class="card">Your plot is empty. Buy your first sprout below.</div>';
+let gsel=-1,gwet=-1;
+function gscore(){return S.garden.reduce((n,o)=>{const t=SHOP[o.k][3];return n+(t==='p'?1+Math.min(5,o.g)*1.5:t==='d'?6:10)},0)}
+function glevel(){const sc=gscore(),L=Math.floor(Math.sqrt(sc/6))+1,lo=6*(L-1)**2,hi=6*L*L;return{L,sc,p:Math.round((sc-lo)/(hi-lo)*100),need:Math.ceil(hi-sc)}}
+const GSLOT=[[50,76],[24,72],[77,73],[38,88],[63,89],[10,85],[90,86],[50,63],[30,60],[70,61],[16,64],[85,65],[27,94],[74,95],[50,93],[6,72],[94,73],[40,67],[61,68],[20,79],[81,80],[56,82],[43,81],[8,95]];
+function gphase(){const h=new Date().getHours()+new Date().getMinutes()/60;
+ if(h>=5&&h<8)return{n:'dawn',s:['#ffcf9f','#ffe9d2','#bfe0ff'],g:['#9fcf84','#78b46c','#5aa062'],m:['#b9c6e6','#9fb0d8'],o:0};
+ if(h>=8&&h<17)return{n:'day',s:['#7cc6f4','#bde6fb','#eaf8ff'],g:['#93d47f','#6dba68','#4fa25a'],m:['#a9c9e6','#8fb7da'],o:0};
+ if(h>=17&&h<20)return{n:'dusk',s:['#6e5aa8','#ff9a7a','#ffd7a0'],g:['#78a86a','#5c9060','#447a50'],m:['#8d7bb5','#7a6aa3'],o:0};
+ return{n:'night',s:['#0d1735','#1d2f60','#34508c'],g:['#2c5a40','#234a35','#1a3b2a'],m:['#2b3a6b','#24315c'],o:1}}
+function gscene(){const P=gphase(),own=S.garden,hr=new Date().getHours()+new Date().getMinutes()/60,night=P.n==='night';
+ let t=night?(hr>=20?(hr-20)/9:(hr+4)/9):Math.max(0,Math.min(1,(hr-5.5)/14));
+ const sx=8+t*84,sy=44-Math.sin(t*Math.PI)*34;
+ const stars=night?Array.from({length:26},(_,i)=>`<circle cx="${(i*149+37)%790+5}" cy="${(i*61+13)%170+8}" r="${i%4?1.1:1.9}" fill="#fff" opacity="${.45+(i%5)*.12}" class="gtw" style="animation-delay:${(i%7)*.45}s"/>`).join(''):'';
+ const body=night?`<circle cx="${sx*8}" cy="${sy*5}" r="46" fill="#fff6c8" opacity=".14"/><circle cx="${sx*8}" cy="${sy*5}" r="24" fill="#fff6d6"/><circle cx="${sx*8+9}" cy="${sy*5-5}" r="21" fill="${P.s[0]}" opacity=".9"/>`:`<circle cx="${sx*8}" cy="${sy*5}" r="70" fill="#fff3b0" opacity=".25"/><circle cx="${sx*8}" cy="${sy*5}" r="40" fill="#fff3b0" opacity=".45"/><circle cx="${sx*8}" cy="${sy*5}" r="26" fill="#ffe27a"/>`;
+ const rays=night?'':`<g class="grays" style="transform-origin:${sx*8}px ${sy*5}px" stroke="#fff3b0" stroke-width="5" stroke-linecap="round" opacity=".55">${Array.from({length:12},(_,i)=>`<line x1="${sx*8}" y1="${sy*5-40}" x2="${sx*8}" y2="${sy*5-56}" transform="rotate(${i*30} ${sx*8} ${sy*5})"/>`).join('')}</g>`;
+ const cloud=(x,y,k,c)=>`<g class="gcl" style="--d:${c}s" transform="translate(${x} ${y}) scale(${k})" fill="#fff" opacity="${night?.16:.85}"><ellipse cx="0" cy="0" rx="46" ry="16"/><ellipse cx="-22" cy="-10" rx="24" ry="16"/><ellipse cx="14" cy="-14" rx="28" ry="19"/></g>`;
+ const tree=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><rect x="-3" y="0" width="6" height="22" fill="${night?'#2a2a3a':'#7a5a3a'}"/><circle cx="0" cy="-6" r="20" fill="${P.g[2]}"/><circle cx="-12" cy="4" r="14" fill="${P.g[1]}"/><circle cx="13" cy="3" r="15" fill="${P.g[1]}"/></g>`;
+ const svg=`<svg viewBox="0 0 800 500" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.s[0]}"/><stop offset=".55" stop-color="${P.s[1]}"/><stop offset="1" stop-color="${P.s[2]}"/></linearGradient><linearGradient id="ggr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.g[0]}"/><stop offset="1" stop-color="${P.g[2]}"/></linearGradient><linearGradient id="gpd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${night?'#27427a':'#8fd6f3'}"/><stop offset="1" stop-color="${night?'#1b3260':'#5eb4de'}"/></linearGradient></defs>
+ <rect width="800" height="500" fill="url(#gsk)"/>${stars}${body}${rays}${cloud(150,70,1.1,60)}${cloud(520,46,.85,80)}${cloud(690,118,.7,70)}
+ <path d="M0 262 L90 188 L170 236 L270 150 L380 238 L470 176 L580 244 L680 168 L800 246 L800 330 L0 330Z" fill="${P.m[0]}"/>
+ <path d="M0 292 L120 232 L230 280 L350 214 L470 284 L600 226 L720 280 L800 244 L800 340 L0 340Z" fill="${P.m[1]}"/>
+ <path d="M0 296 Q150 252 300 290 T600 280 T800 286 L800 500 L0 500Z" fill="${P.g[0]}"/>
+ ${tree(60,282,.8)}${tree(122,288,.6)}${tree(690,280,.85)}${tree(748,290,.65)}${tree(402,292,.5)}
+ <path d="M0 330 Q200 296 420 326 T800 318 L800 500 L0 500Z" fill="url(#ggr)"/>
+ <ellipse cx="662" cy="352" rx="92" ry="22" fill="${P.g[2]}"/><ellipse cx="662" cy="350" rx="84" ry="18" fill="url(#gpd)"/><ellipse class="gripl" cx="690" cy="350" rx="40" ry="8" fill="none" stroke="#fff" stroke-width="2"/><ellipse class="gripl" style="animation-delay:1.6s" cx="690" cy="350" rx="40" ry="8" fill="none" stroke="#fff" stroke-width="2"/><ellipse class="gsh" cx="640" cy="348" rx="26" ry="3.5" fill="#fff" opacity=".4"/>
+ <path d="M400 500 C 380 440 470 420 430 372 C 405 344 440 334 450 326" fill="none" stroke="${night?'#4b5d57':'#e8d9b6'}" stroke-width="40" stroke-linecap="round" opacity=".8"/>
+ <path d="M0 440 Q 200 410 420 436 T 800 430 L800 500 L0 500Z" fill="${P.g[2]}" opacity=".35"/>${[[40,470],[150,486],[260,462],[330,492],[520,480],[610,466],[720,490],[770,458],[90,430],[560,436]].map((q,i)=>`<g class="ggr" style="animation-delay:${(i%5)*.5}s" transform="translate(${q[0]} ${q[1]})"><path d="M0 0Q-3 -14 -8 -22M0 0Q0 -17 1 -26M0 0Q4 -13 9 -20" stroke="${night?'#3f7a55':'#3e9a52'}" stroke-width="3" stroke-linecap="round" fill="none"/></g>`).join('')}</svg>`;
+ const bird=(y,t,dl,k)=>`<span class="gbird" style="top:${y}%;--t:${t}s;animation-delay:${dl}s;--k:${k}"><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M1 7 Q6 0 12 6 Q18 0 23 7 Q18 4 12 9 Q6 4 1 7Z"/></svg></span>`;
+ const bfly=(y,x,c,t,dl)=>`<span class="gbf" style="top:${y}%;left:${x}%;--t:${t}s;animation-delay:${dl}s"><svg viewBox="0 0 20 16" aria-hidden="true"><g class="bw"><ellipse cx="5.5" cy="6" rx="5" ry="6" fill="${c}"/><ellipse cx="14.5" cy="6" rx="5" ry="6" fill="${c}"/><ellipse cx="6.5" cy="12" rx="3.2" ry="3.6" fill="${c}" opacity=".8"/><ellipse cx="13.5" cy="12" rx="3.2" ry="3.6" fill="${c}" opacity=".8"/></g><rect x="9.2" y="3" width="1.6" height="12" rx=".8" fill="#2b2430"/></svg></span>`;
+ const fx=night?Array.from({length:9},(_,i)=>`<i class="gff" style="left:${8+i*10.5}%;top:${52+(i*17)%38}%;animation-delay:${(i*.7).toFixed(1)}s"></i>`).join(''):bird(12,24,0,1)+bird(22,31,-9,.8)+bird(8,38,-20,.65)+bfly(52,8,'#ff8fb1',23,0)+bfly(66,58,'#ffd24d',31,-12)+bfly(58,30,'#9ad0ff',27,-6)+`<span class="glf" style="left:20%;animation-delay:0s">🍃</span><span class="glf" style="left:55%;animation-delay:-5s">🍃</span><span class="glf" style="left:80%;animation-delay:-9s">🍃</span><span class="gfish" aria-hidden="true"><svg viewBox="0 0 16 8"><path d="M1 4Q6 -1 11 4Q6 9 1 4ZM10 4L15 1V7Z" fill="#ff9a3c"/></svg></span>`;
+ let items=own.map((o,i)=>({o,i,sl:GSLOT[i%GSLOT.length],ex:Math.floor(i/GSLOT.length)})).map(x=>{const j=x.ex*3;return{...x,px:Math.min(95,Math.max(5,x.sl[0]+j*(x.i%2?1:-1))),py:Math.min(97,x.sl[1]-x.ex*2)}});
+ items.sort((a,b)=>a.py-b.py);
+ const dots=items.map(({o,i,px,py})=>{const s=SHOP[o.k],t=s[3],pl=t==='p',dep=.7+(py-58)/70,g=o.g;
+  const em=pl?(g<2?'🌱':g<3?'🌿':s[0]):s[0],base=(pl?(g<2?3.4+g*.9:g<3?5.2:5.4+(g-3)*1.2):t==='d'?8.5:6.4)*1.4;
+  const need=pl&&g<5&&S.water>0;
+  return `<button class="gi ${t} ${gsel===i?'sel':''} ${pl&&g>=5?'full':''} ${pl&&(gwet===i||gwet===-2)?'wet':''}" style="left:${px}%;top:${py}%;--s:${(base*dep).toFixed(2)};z-index:${Math.round(py)};--dl:-${((i*.83)%4).toFixed(2)}s;--du:${(3+(i%4)*.7).toFixed(1)}s" data-a="gsel" data-i="${i}" aria-label="${esc(s[1])}${pl?', stage '+Math.min(g,5)+' of 5':''}"><span class="gem">${em}</span>${o.k===5?'<span class="gfs"><i></i><i></i><i></i><i></i></span>':''}${need?'<b class="gdr">💧</b>':''}${pl&&(gwet===i||gwet===-2)?'<b class="grn"><i>💧</i><i>💧</i><i>💧</i></b>':''}</button>`}).join('');
+ gwet=-1;
+ return `<div class="gscene ${P.n}">${svg}${fx}${dots}${own.length?'':'<div class="gempty">Your garden is empty.<br><small>Buy a sprout and it will appear here.</small></div>'}</div>`}
+function gpanel(){const o=S.garden[gsel];
+ const grow=S.garden.filter(x=>SHOP[x.k][3]==='p'&&x.g<5).length;
+ if(!o)return `<div class="card gpanel"><div><b>${S.garden.length?'Tap anything in your garden':'Start your garden'}</b><small class="mu" style="display:block">${S.garden.length?'Select a plant to water it. Water comes from finishing habits.':'Buy a plant below with your coins, then water it with habits you finish.'}</small></div>${grow&&S.water>0?`<button class="btn" data-a="waterall">Water all (${Math.min(grow,S.water)})</button>`:''}</div>`;
+ const s=SHOP[o.k],pl=s[3]==='p',g=Math.min(5,o.g);
+ return `<div class="card gpanel"><span class="gpe">${s[0]}</span><div class="gpi"><b>${s[1]}</b>${pl?`<div class="gpips" aria-label="Growth ${g} of 5">${[1,2,3,4,5].map(n=>`<i class="${n<=g?'on':''}"></i>`).join('')}</div><small class="mu">${g>=5?'Fully grown':'Growing. '+(5-g)+' more water to bloom'}</small>`:`<small class="mu">${s[3]==='a'?'Lives in your zoo':'Decor'}</small>`}</div>${pl&&g<5?`<button class="btn" data-a="water" data-i="${gsel}" ${S.water<1?'disabled':''}>Water</button>`:''}</div>`}
+function garden(){const own=S.garden,np=own.filter(o=>SHOP[o.k][3]==='p').length,na=own.filter(o=>SHOP[o.k][3]==='a').length;
+ let m=`<div class="stats gst"><div class="card stat"><b>${S.coins}</b><small>Coins</small></div><div class="card stat"><b>${S.water}</b><small>Water</small></div><div class="card stat"><b>${np}</b><small>Plants</small></div><div class="card stat"><b>${na}</b><small>Zoo</small></div></div>`;
+ {const gl=glevel();m+=`<div class="card glv"><div class="glt"><b>Garden level ${gl.L}</b><small class="mu">${gl.need} growth to level ${gl.L+1}</small></div><div class="gbar"><i style="width:${Math.max(4,gl.p)}%"></i></div></div>`}
+ m+=gscene()+gpanel();
+ let h=`<div class="cat"><span>Discipline</span></div><div class="grp"><button class="h" data-a="buyshield"><span class="ic">🛡️</span><span class="nm"><span>Streak shield</span><small>Protects your streak after one missed day. Owned: ${S.sh}</small></span><b>120 coins</b></button></div>`;
  for(const t of ['p','d','a']){h+=`<div class="cat"><span>${{p:'Plants',d:'Decor',a:'Zoo animals'}[t]}</span></div><div class="grp">`;SHOP.forEach((s,k)=>{if(s[3]!==t)return;const lk=lvl()<s[4];h+=`<button class="h ${lk?'lock':''}" data-a="buy" data-k="${k}"><span class="ic">${s[0]}</span><span class="nm"><span>${s[1]}</span><small>${lk?'Unlocks at level '+s[4]:'Owned: '+own.filter(o=>o.k===k).length}</small></span><b>${s[2]} coins</b></button>`});h+='</div>'}
  h+=rewardCard();
- return h}
+ return `<div class="gwrap"><div class="gmain">${m}</div><div class="gshop">${h}</div></div>`}
 
 function progress(){return pills('progress',[['stats','Stats'],['journal','Journal'],['ranks','Board'],['confirm','Confirm']])+(sub.progress==='ranks'?board():sub.progress==='confirm'?confirmView():sub.progress==='journal'?journalView():stats())}
 function rates(n){n=n||30;return S.habits.map(h=>{let s=0,c=0;for(let i=0;i<n;i++){const d=back(i);if(!sched(h,d))continue;s++;if((S.log[d]||[]).includes(h.id))c++}return{h,s,c,r:s?c/s:0}}).filter(x=>x.s).sort((a,b)=>b.r-a.r)}
@@ -647,8 +807,11 @@ function todayQ(){const d=dk();let seed=0;for(const c of d)seed=(seed*31+c.charC
 function questCard(){const d=dk(),c=qctx(),got=S.qd[d]||[],ids=todayQ();
  return `<div class="card"><h3>Daily quests</h3>${ids.map(i=>{const ok=!!QP[i][1](c),g=got.includes(i);return `<div class="q ${g?'ok':''}"><span class="qb ${g?'ok':ok?'rdy':''}">${g?CHECK:''}</span><span class="qt">${QP[i][0]}</span>${g?'<small>+20</small>':ok?`<button class="pill" data-a="qclaim" data-v="${i}">Claim +20</button>`:'<small>+20</small>'}</div>`}).join('')}<small>${got.length>=3?'Quest sweep complete. +30 bonus claimed.':'Finish all three for a 30 coin bonus.'}</small></div>`}
 function reflectCard(){const d=dk();
- return `<div class="card"><h3>Reflect</h3><p class="mu">How do you feel today?</p><div class="moods">${MOODS.map((m,i)=>`<button class="${S.mood[d]===i+1?'on':''}" data-a="mood" data-v="${i+1}" aria-label="Mood ${i+1} of 5" aria-pressed="${S.mood[d]===i+1}">${m}</button>`).join('')}</div><label for="jr">One line: grateful for, proud of, or learned</label><textarea id="jr" rows="2" maxlength="300" placeholder="Today I...">${esc(S.jr[d]||'')}</textarea></div>`}
-function goalCards(){const t=Date.parse(dk());return S.goals.map(g=>{const n=Math.round((Date.parse(g.d)-t)/864e5);return `<div class="card goal"><span>${esc(g.n)}<small style="display:block">${esc(g.d)}</small></span><b>${n>0?n+' day'+(n>1?'s':'')+' left':n===0?'Today!':'Done'}</b></div>`}).join('')}
+ return `<div class="card"><h3>Reflect</h3><p class="mu">How do you feel today?</p><div class="moods">${MOODS.map((m,i)=>`<button class="${S.mood[d]===i+1?'on':''}" data-a="mood" data-v="${i+1}" aria-label="Mood ${i+1} of 5" aria-pressed="${S.mood[d]===i+1}">${m}</button>`).join('')}</div><label for="jr">One line: grateful for, proud of, or learned</label><textarea id="jr" rows="2" maxlength="300" placeholder="Today I...">${esc(S.jr[d]||'')}</textarea><div class="row"><button class="btn" data-a="jsave">${S.jr[d]?'Update entry':'Submit entry'}</button>${S.jr[d]?'<small class="mu">Saved for today ✓</small>':''}</div></div>`}
+function goalCards(){const t=Date.parse(dk());return S.goals.map((g,i)=>{
+ if(g.x){if((t-Date.parse(g.x))/864e5>7)return '';return `<div class="card goal gdone"><span>${esc(g.n)}<small style="display:block">Achieved ${esc(g.x)}</small></span><span class="gact"><b>✓ Achieved</b><button class="pill" data-a="gundo" data-i="${i}">Undo</button></span></div>`}
+ const n=Math.round((Date.parse(g.d)-t)/864e5),lab=n>0?n+' day'+(n>1?'s':'')+' left':n===0?'Due today':(-n)+' day'+(n<-1?'s':'')+' overdue';
+ return `<div class="card goal"><span>${g.x?'✓ ':''}${esc(g.n)}<small style="display:block">${g.x?'Achieved '+esc(g.x):esc(g.d)}</small></span><span class="gact"><b>${lab}</b><button class="pill" data-a="gdone" data-i="${i}">Mark done</button></span></div>`}).join('')}
 function journalView(){const ks=[...new Set([...Object.keys(S.jr),...Object.keys(S.mood)])].sort().reverse().slice(0,40);
  const vals=Object.values(S.mood),avg=vals.length?(vals.reduce((a,b)=>a+b,0)/vals.length):0;
  return `<div class="card two"><div><b>${vals.length?MOODS[Math.round(avg)-1]:'–'}</b><small>average mood</small></div><div><b>${Object.keys(S.jr).length}</b><small>journal lines</small></div></div>`+(ks.length?ks.map(k=>`<div class="card"><div class="goal"><b style="font-size:.9rem">${esc(k)}</b><span style="font-size:1.4rem">${S.mood[k]?MOODS[S.mood[k]-1]:''}</span></div>${S.jr[k]?`<p>${esc(S.jr[k])}</p>`:''}</div>`).join(''):'<div class="card mu">Nothing yet. Log your mood and a line from the Today tab.</div>')}
@@ -820,9 +983,9 @@ function settings(){
  const pl=(k,arr)=>`<div class="row" style="margin-top:0">${arr.map(x=>`<button class="pill ${S[k]===x[0]?'on':''}" data-a="opt" data-k="${k}" data-v="${x[0]}" aria-pressed="${S[k]===x[0]}">${x[1]}</button>`).join('')}</div>`;
  const sl=(id,label,val,min,max,unit,step)=>`<label for="${id}">${label}: ${val}${unit}</label><input type="range" id="${id}" min="${min}" max="${max}" ${step?'step="'+step+'"':''} value="${val}">`;
  const earned=unlocked();
- const youX=`<div class="card"><h3>Avatar and title</h3><label>Avatar</label><div class="avs">${AVS.map(a=>`<button class="${S.av===a?'on':''}" data-a="av" data-v="${a}" aria-pressed="${S.av===a}">${a}</button>`).join('')}</div>
+ const youX=`<div class="card"><h3>Avatar and title</h3><label>Profile photo</label><div class="pfprow"><span class="pfpv">${S.pfp?`<img src="${S.pfp}" alt="Your photo">`:esc(S.av)}</span><label class="btn g" for="pfpf">${S.pfp?'Change photo':'Upload photo'}</label><input type="file" id="pfpf" accept="image/*" hidden>${S.pfp?'<button class="btn g" data-a="pfpdel">Remove</button>':''}</div><label>Or pick an emoji</label><div class="avs">${AVS.map(a=>`<button class="${S.av===a?'on':''}" data-a="av" data-v="${a}" aria-pressed="${S.av===a}">${a}</button>`).join('')}</div>
  <label for="sti">Title</label><select id="sti"><option value="">None</option>${earned.map(n=>`<option value="${esc(n)}" ${S.ti===n?'selected':''}>${esc(n)}</option>`).join('')}</select><p class="hint">Titles come from badges you have earned.</p></div>
- <div class="card"><h3>Goals and countdowns</h3><p class="mu">Add a date you are working toward. It shows on Today.</p>${S.goals.map((g,k)=>`<div class="goal" style="margin:8px 0"><span>${esc(g.n)}<small style="display:block">${esc(g.d)}</small></span><button class="pill" data-a="gdel" data-i="${k}" aria-label="Remove ${esc(g.n)}">✕</button></div>`).join('')}
+ <div class="card"><h3>Goals and countdowns</h3><p class="mu">Add a date you are working toward. It shows on Today.</p>${S.goals.map((g,k)=>`<div class="goal" style="margin:8px 0"><span>${esc(g.n)}<small style="display:block">${esc(g.d)}</small></span><span class="gact"><button class="pill" data-a="${g.x?'gundo':'gdone'}" data-i="${k}">${g.x?'Undo':'Mark done'}</button><button class="pill" data-a="gdel" data-i="${k}" aria-label="Remove ${esc(g.n)}">✕</button></span></div>`).join('')}
  <div class="fm"><div><label for="gn">Goal</label><input type="text" id="gn" maxlength="40" placeholder="Exam day"></div><div><label for="gd">Date</label><input type="date" id="gd"></div></div><div class="row"><button class="btn g" data-a="gadd">Add goal</button></div></div>`;
  const themeX=`<div class="card"><h3>Themes</h3><p class="mu">One tap restyles the whole app.</p><div class="themes" style="margin-top:14px">${THEMES.map((t,k)=>`<button class="tcard ${S.hue===t[1]&&S.tm===t[3]?'on':''}" data-a="theme" data-v="${k}"><i style="${t[3]==='dark'?'background:#221B16;box-shadow:inset 0 0 0 7px hsl('+t[1]+' 88% 60%)':'background:hsl('+t[1]+' 86% 52%)'}"></i>${t[0]}</button>`).join('')}</div></div>`;
  const styleX=`<div class="card"><h3>Layout</h3><label style="margin-top:14px">Habits on Today</label>${pl('lay',[['grid','Tiles'],['list','List']])}<label>Menu</label>${pl('nv',[['float','Floating'],['bar','Bar'],['icons','Icons only']])}${sl('srad','Roundness',S.rad,4,34,'px')}</div>`;
@@ -845,11 +1008,12 @@ function settings(){
  <div class="row"><button class="btn g" data-a="reset">${armed==='reset'?'Tap again to delete everything':'Reset all data'}</button></div>`:`${installCard()}<div class="card"><h3>You</h3><label for="sn">Name</label><input type="text" id="sn" maxlength="20" value="${esc(S.name)}"><label for="sm">Your identity statement</label><textarea id="sm" rows="2" maxlength="200">${esc(S.mantra)}</textarea><p class="hint">Shown on Today. Read it every morning.</p></div>${youX}`)}
 
 function render(){
+ $('#app').className='v-'+tab+(lastTab!==tab?' enter':'');lastTab=tab;
  const v={today,focus:focusTab,garden,progress,habits,settings}[tab]();
  const t={today:greet(),focus:'Focus',garden:'Garden',progress:'Progress',habits:'Habits',settings:'Settings'}[tab];
  const dt=new Date().toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
  const intro=tab==='today'&&!S.ob;
- $('#app').innerHTML=(intro?'':`<header class="top"><div class="tt"><span class="date">${esc(dt)}</span><h1>${t}</h1></div><button class="av" data-a="go" data-v="settings" aria-label="Open settings">${esc(S.av)}</button></header>`)+`${storeOK?'':'<div class="card nudge"><b>Progress cannot be saved here</b><p class="mu">This view blocks the browser storage the app needs, so everything resets when you close it. Open the app from its web link instead, and use Backup in Settings to keep a copy.</p></div>'}${v}`;
+ $('#app').innerHTML=(intro?'':`<header class="top"><div class="tt"><span class="date">${esc(dt)}</span><h1>${t}</h1></div><button class="av" data-a="go" data-v="settings" aria-label="Open settings">${S.pfp?`<img src="${S.pfp}" alt="">`:esc(S.av)}</button></header>`)+`${storeOK?'':'<div class="card nudge"><b>Progress cannot be saved here</b><p class="mu">This view blocks the browser storage the app needs, so everything resets when you close it. Open the app from its web link instead, and use Backup in Settings to keep a copy.</p></div>'}${v}`;
  $('#nav').innerHTML=TABS.map(n=>`<button data-a="go" data-v="${n[0]}" aria-label="${n[1]}" class="${tab===n[0]?'on':''}" ${tab===n[0]?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[n[0]]}</svg><span>${n[1]}</span></button>`).join('')}
 
 /* ---------- actions ---------- */
@@ -865,7 +1029,7 @@ function toggle(id,verified){
   a.splice(a.indexOf(id),1);S.xp=Math.max(0,S.xp-x);S.coins-=x;S.xd[d]=(S.xd[d]||0)-x;if(S.pend[d])delete S.pend[d][id];
   if(S.pd[d]&&pct(d)<1){delete S.pd[d];S.perfect=Math.max(0,S.perfect-1);S.xp=Math.max(0,S.xp-50);S.coins-=50;S.xd[d]=(S.xd[d]||0)-50}
  }else{
-  a.push(id);const wl=S.wlog[d]=S.wlog[d]||[];if(!wl.includes(id)){wl.push(id);S.water++}
+  a.push(id);popId=id;const wl=S.wlog[d]=S.wlog[d]||[];if(!wl.includes(id)){wl.push(id);S.water++}
   buzz();chime(1);if(S.pend[d])delete S.pend[d][id];delete PROOF[id];if(verified)S.vd++;
   gain(x,verified?'Verified':'Done');
   if(pct(d)===1&&!S.pd[d]){S.pd[d]=1;S.perfect++;fx();gain(50,'Perfect day')}
@@ -891,8 +1055,10 @@ function act(a,ds){
    fDur=fcus;fEnd=Date.now()+fDur*60000;tmr=setInterval(tickF,500);ambStart();render();break;
   case'ugo':uEnd=Date.now()+S.ud*60000;urgeT=setInterval(tickU,500);render();break;
   case'ugive':clearInterval(urgeT);urgeT=null;toast('Okay. Reset and go again.');render();break;
-  case'buy':{const k=+ds.k,i=SHOP[k];if(lvl()<i[4])return toast('Reach level '+i[4]+' to unlock');if(S.coins<i[2])return toast('Need '+(i[2]-S.coins)+' more coins');S.coins-=i[2];S.garden.push({k,g:0});save();toast(i[0]+' added to your garden');render();break}
-  case'water':{const o=S.garden[+ds.i];if(!o)break;if(S.water<1)return toast('No water. Complete habits to earn more');S.water--;o.g++;if(o.g>=5){S.coins+=25;fx(['🌸','✨','🍃']);toast('Fully grown! +25 coins')}save();render();break}
+  case'buy':{const k=+ds.k,i=SHOP[k];if(lvl()<i[4])return toast('Reach level '+i[4]+' to unlock');if(S.coins<i[2])return toast('Need '+(i[2]-S.coins)+' more coins');S.coins-=i[2];S.garden.push({k,g:0});gsel=S.garden.length-1;save();toast(i[0]+' added to your garden');render();break}
+  case'gsel':{const i=+ds.i;gsel=gsel===i?-1:i;render();break}
+  case'waterall':{let n=0;for(const o of S.garden){if(SHOP[o.k][3]!=='p'||o.g>=5)continue;if(S.water<1)break;S.water--;o.g++;n++;if(o.g>=5){S.coins+=25;fx(['🌸','✨','🍃'])}}if(n)toast('Watered '+n+' plant'+(n>1?'s':''));gwet=-2;save();render();break}
+  case'water':{const o=S.garden[+ds.i];if(!o)break;if(S.water<1)return toast('No water. Complete habits to earn more');S.water--;o.g++;gwet=+ds.i;if(o.g>=5){S.coins+=25;fx(['🌸','✨','🍃']);toast('Fully grown! +25 coins')}save();render();break}
   case'lib':{const i=+ds.i,k=S.habits.findIndex(h=>h.l===i);if(k>=0){if(editing===S.habits[k].id){editing=null;DR=null}S.habits.splice(k,1)}else S.habits.push({id:'s'+i,l:i,d:[...(LIB[i][4]||[])]});save();render();break}
   case'hnew':editing='new';DR=newDraft();render();break;
   case'hedit':{const h=S.habits.find(x=>x.id===ds.id);if(!h)break;if(editing===h.id){editing=null;DR=null}else{const i=info(h);editing=h.id;DR={id:h.id,c:i.nm,e:i.ic,cat:i.cat,xp:i.xp,d:[...(h.d||[])],v:h.v?1:0}}armed=null;render();break}
@@ -936,15 +1102,19 @@ function act(a,ds){
   case'cs':S.cs=ds.v;look();save();render();break;
   case'theme':{const t=THEMES[+ds.v];if(!t)break;S.hue=t[1];S.sm=t[2];S.tm=t[3];S=norm(S);look();save();render();break}
   case'opt':{if(!['nv','ck','lay','ics','am','mw','amb','font','bgs','cs'].includes(ds.k))break;S[ds.k]=ds.v;S=norm(S);look();save();if(ds.k==='amb'&&tmr)ambStart();render();break}
-  case'mood':{const v=+ds.v;if(!(v>=1&&v<=5))break;S.mood[dk()]=v;save();render();break}
+  case'jsave':{const t=$('#jr'),v=t?t.value.slice(0,300):'';if(!v.trim())return toast('Write a line first');S.jr[dk()]=v;save();fx(['📝','✨']);toast('Journal entry saved');render();break}
+  case'mood':{const v=+ds.v;if(!(v>=1&&v<=5))break;{const t=$('#jr');if(t&&t.value.trim())S.jr[dk()]=t.value.slice(0,300)}S.mood[dk()]=v;save();render();break}
   case'qclaim':{const i=+ds.v,d=dk(),got=S.qd[d]=S.qd[d]||[];if(got.includes(i)||!todayQ().includes(i)||!QP[i]||!QP[i][1](qctx()))break;
    got.push(i);S.coins+=20;let m='Quest done. +20 coins';if(got.length>=3){S.coins+=30;m='Quest sweep! +50 coins';fx(['🏅','✨','🎉'])}
    Object.keys(S.qd).sort().slice(0,-14).forEach(k=>delete S.qd[k]);chime(1);save();render();toast(m);break}
   case'rwadd':{const n=($('#rwn').value||'').trim().slice(0,40),c=Math.round(+$('#rwc').value);if(!n||!(c>=10))return toast('Enter a reward and a cost of at least 10 coins');if(S.rw.length>=30)return toast('That is plenty of rewards');S.rw.push({n,c});save();render();break}
   case'rwdel':S.rw.splice(+ds.i,1);save();render();break;
   case'rwbuy':{const r=S.rw[+ds.i];if(!r)break;if(S.coins<r.c)return toast('Not enough coins yet');S.coins-=r.c;S.rwn++;chime(1);fx(['🎉','🎁','✨']);save();render();toast('Enjoy: '+r.n+'. You earned it.');break}
-  case'av':S.av=ds.v;save();render();break;
+  case'pfpdel':S.pfp='';save();render();break;
+  case'av':S.av=ds.v;S.pfp='';save();render();break;
   case'gadd':{const n=($('#gn').value||'').trim().slice(0,40),d=$('#gd').value;if(!n||!/^\d{4}-\d\d-\d\d$/.test(d||''))return toast('Enter a goal name and a date');if(S.goals.length>=10)return toast('Ten goals is the limit');S.goals.push({n,d});S.goals.sort((a,b)=>a.d.localeCompare(b.d));save();render();break}
+  case'gdone':{const g=S.goals[+ds.i];if(!g||g.x)break;g.x=dk();save();fx(['🎯','🏆','✨','🎉']);toast('Goal achieved: '+g.n);render();break}
+  case'gundo':{const g=S.goals[+ds.i];if(!g)break;delete g.x;save();render();break}
   case'gdel':S.goals.splice(+ds.i,1);save();render();break;
   case'bgclr':S.bgi='';if(S.bgs==='image')S.bgs='aurora';look();save();render();break;
   case'sn':S.sn=!S.sn;save();render();chime(1);break;
@@ -984,6 +1154,7 @@ function hex2hsl(hx){const m=/^#([0-9a-f]{6})$/i.exec(hx);if(!m)return null;cons
  if(d){h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h=Math.round(h*60);if(h<0)h+=360}
  const l=(mx+mn)/2,sa=d?d/(1-Math.abs(2*l-1)):0;return{h,s:Math.round(sa*100)}}
 const SL={ssm:['sm',40,150],srad:['rad',4,34],sfs:['fs',88,130],sbl:['bl',0,40],sop:['op',20,200],sbw:['bdw',0,3],ssd:['sd',0,200],ssp:['sp',60,150],sdim:['dim',0,90]};
+app.addEventListener('keydown',e=>{if(e.target.id==='jr'&&e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();const b=document.querySelector('[data-a="jsave"]');if(b)b.click()}});
 app.addEventListener('input',e=>{
  const id=e.target.id,v=e.target.value;
  if(SL[id]){const c=SL[id];S[c[0]]=Math.min(c[2],Math.max(c[1],+v||c[1]));look();return}
@@ -999,6 +1170,7 @@ app.addEventListener('change',e=>{
  if(id==='pnote'){render();return}
  if(id==='jr'){const t=v.slice(0,300);if(t.trim())S.jr[dk()]=t;else delete S.jr[dk()];save();render();return}
  if(id==='sti'){S.ti=v;save();render();return}
+ if(id==='pfpf'){const f=e.target.files&&e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{try{const z=256,m=Math.min(im.width,im.height),c=document.createElement('canvas');c.width=c.height=z;c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,z,z);S.pfp=c.toDataURL('image/jpeg',.85);save();render();toast('Photo updated')}catch(x){toast('Could not use that image')}};im.onerror=()=>toast('That is not an image I can read');im.src=String(rd.result)};rd.readAsDataURL(f);return}
  if(id==='bgimg'){const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{try{const k=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);const u=c.toDataURL('image/jpeg',.6);if(u.length>690000)return toast('That image is too large. Try a smaller one');S.bgi=u;S.bgs='image';look();save();render()}catch(x){toast('Could not use that image')}};im.onerror=()=>toast('That is not an image I can read');im.src=String(r.result)};r.readAsDataURL(f);return}
  if(id==='pimg'&&proofOpen){const f=e.target.files&&e.target.files[0];if(f){const o=PROOF[proofOpen]=PROOF[proofOpen]||{note:'',url:''};try{if(o.url)URL.revokeObjectURL(o.url);o.url=URL.createObjectURL(f)}catch(x){o.url=''}o.file=f;render()}return}
  if(id==='bkf'){const f=e.target.files&&e.target.files[0];if(f){const r=new FileReader();r.onload=()=>restoreText(String(r.result));r.onerror=()=>toast('Could not read that file');r.readAsText(f)}return}
